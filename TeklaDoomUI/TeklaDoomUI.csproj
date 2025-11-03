@@ -1,0 +1,35 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+	  <LangVersion>12</LangVersion>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Tekla.Application.Library" Version="2023.0.0" />
+    <PackageReference Include="Tekla.Structures" Version="2023.0.0" />
+    <PackageReference Include="Tekla.Structures.Catalogs" Version="2023.0.0" />
+    <PackageReference Include="Tekla.Structures.Datatype" Version="2023.0.0" />
+    <PackageReference Include="Tekla.Structures.Dialog" Version="2023.0.0" />
+    <PackageReference Include="Tekla.Structures.Drawing" Version="2023.0.0" />
+    <PackageReference Include="Tekla.Structures.Model" Version="2023.0.0" />
+    <PackageReference Include="Tekla.Structures.Plugins" Version="2023.0.0" />
+  </ItemGroup>
+
+	<ItemGroup>
+		<Reference Include="WindowsBase" />
+		<Reference Include="PresentationCore" />
+		<Reference Include="PresentationFramework" />
+
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Update="Pictures\Doom-Logo-Free-PNG-Clip-Art.png">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </None>
+	</ItemGroup>
+
+</Project>

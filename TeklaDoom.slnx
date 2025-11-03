@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../managed-doom/ManagedDoom/ManagedDoom.csproj" />
+  <Project Path="TeklaDoomUI/TeklaDoomUI.csproj" />
+</Solution>

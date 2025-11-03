@@ -1,0 +1,25 @@
+# Visual Studio
+.vs/
+*.user
+bin/
+obj/
+*.suo
+*.sln.docstates
+.vscode/
+
+# IDE
+.idea/
+
+# Build results
+Debug/
+Release/
+x64/
+x86/
+
+# Dependencies
+packages/
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
