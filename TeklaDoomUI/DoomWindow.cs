@@ -122,9 +122,49 @@ namespace TeklaDoomUI
                     return;
                 }
 
+                // Check for IWAD file
+                var iwadFiles = new[] { "DOOM2.WAD", "PLUTONIA.WAD", "TNT.WAD", "DOOM.WAD", "DOOM1.WAD", "FREEDOOM2.WAD", "FREEDOOM1.WAD" };
+                var iwadPath = iwadFiles.Select(name => Path.Combine(pluginDirectory, name))
+                                        .FirstOrDefault(path => File.Exists(path));
+
+                // Also check in freedoom-0.13.0 subfolder
+                if (string.IsNullOrEmpty(iwadPath))
+                {
+                    var freedoomFiles = new[] { "freedoom2.wad", "freedoom1.wad" };
+                    iwadPath = freedoomFiles.Select(name => Path.Combine(pluginDirectory, "freedoom-0.13.0", name))
+                                            .FirstOrDefault(path => File.Exists(path));
+                }
+
+                if (string.IsNullOrEmpty(iwadPath))
+                {
+                    var result = MessageBox.Show(
+                        "No IWAD file found!\n\n" +
+                        "To play Doom, you need a game data file (IWAD).\n\n" +
+                        "FREE OPTION:\n" +
+                        "1. Download Freedoom from: https://freedoom.github.io/download.html\n" +
+                        "2. Extract FREEDOOM2.WAD or FREEDOOM1.WAD\n" +
+                        "3. Copy it to: " + pluginDirectory + "\n\n" +
+                        "Or use an original Doom WAD file (DOOM.WAD, DOOM2.WAD, etc.)\n\n" +
+                        "Open download page in browser?",
+                        "IWAD File Required",
+                        MessageBoxButton.YesNo,
+                        MessageBoxImage.Information);
+
+                    if (result == MessageBoxResult.Yes)
+                    {
+                        Process.Start(new ProcessStartInfo
+                        {
+                            FileName = "https://freedoom.github.io/download.html",
+                            UseShellExecute = true
+                        });
+                    }
+                    return;
+                }
+
                 var startInfo = new ProcessStartInfo
                 {
                     FileName = doomExePath,
+                    Arguments = $"-iwad \"{iwadPath}\"",
                     WorkingDirectory = pluginDirectory,
                     UseShellExecute = false
                 };

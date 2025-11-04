@@ -46,6 +46,9 @@
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
 	  <Resource Include="Pictures\Doom-Logo-Free-PNG-Clip-Art.png" />
+	  <None Update="freedoom-0.13.0\freedoom2.wad">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </None>
 	</ItemGroup>
 
 	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
