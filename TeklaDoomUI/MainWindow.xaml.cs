@@ -31,6 +31,7 @@ namespace TeklaDoomUI
         private void Doom_Click(object sender, RoutedEventArgs e)
         {
             var doomWindow = new DoomWindow();
+            doomWindow.Show();
 
 
         }

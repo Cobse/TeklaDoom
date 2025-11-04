@@ -11,10 +11,6 @@ namespace TeklaDoomUI
     {
 
 
-        public MainViewModel() { }
-
-
-
 
 
 

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 using Tekla.Structures.Plugins;
 
 namespace TeklaDoomUI
@@ -13,12 +14,11 @@ namespace TeklaDoomUI
     public class DoomPlugin : PluginBase
     {
         private readonly PluginData pluginData;
-        public DoomPlugin(PluginData PluginData)
+        
+        public DoomPlugin(PluginData data)
         {
-            pluginData = PluginData;
+            pluginData = data;
         }
-
-
 
         public override List<InputDefinition> DefineInput()
         {
@@ -27,10 +27,7 @@ namespace TeklaDoomUI
 
         public override bool Run(List<InputDefinition> Input)
         {
-            // No specific logic needed for this plugin
-
             return true;
-
         }
     }
 }

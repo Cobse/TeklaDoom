@@ -8,10 +8,13 @@
         xmlns:UIControls="clr-namespace:Tekla.Structures.Dialog.UIControls;assembly=Tekla.Structures.Dialog"
         mc:Ignorable="d"
         Title="DOOM" Height="400" Width="400" Background="Black">
+    <d:UserControl.DataContext>
+        <local:MainViewModel />
+    </d:UserControl.DataContext>
     <Grid>
 
         <Button x:Name="Doom" HorizontalAlignment="Center" VerticalAlignment="Center" Width="300" Height="300" Click="Doom_Click">
-            <Image Source="/TeklaDoomUI;component/Pictures/Doom-Logo-Free-PNG-Clip-Art.png"></Image>
+            <Image Source="pack://application:,,,/TeklaDoomUI;component/Pictures/Doom-Logo-Free-PNG-Clip-Art.png"></Image>
         </Button>
 
     </Grid>

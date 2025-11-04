@@ -9,27 +9,52 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Tekla.Application.Library" Version="2023.0.0" />
-    <PackageReference Include="Tekla.Structures" Version="2023.0.0" />
-    <PackageReference Include="Tekla.Structures.Catalogs" Version="2023.0.0" />
-    <PackageReference Include="Tekla.Structures.Datatype" Version="2023.0.0" />
-    <PackageReference Include="Tekla.Structures.Dialog" Version="2023.0.0" />
-    <PackageReference Include="Tekla.Structures.Drawing" Version="2023.0.0" />
-    <PackageReference Include="Tekla.Structures.Model" Version="2023.0.0" />
-    <PackageReference Include="Tekla.Structures.Plugins" Version="2023.0.0" />
+    <PackageReference Include="Tekla.Application.Library" Version="2024.0.0">
+      <IncludeAssets>compile; build</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Tekla.Structures" Version="2024.0.0">
+      <IncludeAssets>compile; build</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Tekla.Structures.Catalogs" Version="2024.0.0">
+      <IncludeAssets>compile; build</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Tekla.Structures.Datatype" Version="2024.0.0">
+      <IncludeAssets>compile; build</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Tekla.Structures.Dialog" Version="2024.0.0">
+      <IncludeAssets>compile; build</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Tekla.Structures.Drawing" Version="2024.0.0">
+      <IncludeAssets>compile; build</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Tekla.Structures.Model" Version="2024.0.0">
+      <IncludeAssets>compile; build</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Tekla.Structures.Plugins" Version="2024.0.0">
+      <IncludeAssets>compile; build</IncludeAssets>
+    </PackageReference>
   </ItemGroup>
 
 	<ItemGroup>
 		<Reference Include="WindowsBase" />
 		<Reference Include="PresentationCore" />
 		<Reference Include="PresentationFramework" />
-
 	</ItemGroup>
 
 	<ItemGroup>
 	  <None Update="Pictures\Doom-Logo-Free-PNG-Clip-Art.png">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
+	  <Resource Include="Pictures\Doom-Logo-Free-PNG-Clip-Art.png" />
 	</ItemGroup>
+
+	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
+		<ItemGroup>
+			<OutputFiles Include="$(OutDir)**\*.*" />
+			<DoomFiles Include="..\..\managed-doom\ManagedDoom\bin\Debug\net8.0\**\*.*" />
+		</ItemGroup>
+		<Copy SourceFiles="@(OutputFiles)" DestinationFiles="@(OutputFiles->'C:\TeklaStructures\2024.0\Environments\common\extensions\TeklaDoomUI\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+		<Copy SourceFiles="@(DoomFiles)" DestinationFiles="@(DoomFiles->'C:\TeklaStructures\2024.0\Environments\common\extensions\TeklaDoomUI\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+	</Target>
 
 </Project>
